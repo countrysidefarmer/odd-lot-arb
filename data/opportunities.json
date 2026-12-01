@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-11-30T09:11:55Z",
+  "last_updated": "2026-12-01T16:47:23Z",
   "opportunities": [
     {
       "ticker": "MYPS",
@@ -7,11 +7,23 @@
       "exchange": "NASDAQ",
       "price_lower": 4.3,
       "price_upper": 4.3,
-      "current_price": 5.09,
-      "max_profit": -78.21,
+      "current_price": 5.16,
+      "max_profit": -85.14,
       "expiry": "2026-12-10",
       "filed_date": "2026-11-12",
       "filing_link": "https://www.sec.gov/Archives/edgar/data/1823878/000207709626000313/"
+    },
+    {
+      "ticker": "SEER",
+      "company_name": "Seer, Inc.",
+      "exchange": "NASDAQ",
+      "price_lower": 2.05,
+      "price_upper": 2.35,
+      "current_price": 1.83,
+      "max_profit": 51.48,
+      "expiry": "2026-12-29",
+      "filed_date": "2026-11-30",
+      "filing_link": "https://www.sec.gov/Archives/edgar/data/1726445/000119312526480850/"
     },
     {
       "ticker": "NFJ",
@@ -19,8 +31,8 @@
       "exchange": "NYSE",
       "price_lower": 14.6718,
       "price_upper": 14.6718,
-      "current_price": 13.74,
-      "max_profit": 92.25,
+      "current_price": 13.783,
+      "max_profit": 87.99,
       "expiry": null,
       "filed_date": "2026-09-01",
       "filing_link": "https://www.sec.gov/Archives/edgar/data/1260563/000119312526377910/"
@@ -31,8 +43,8 @@
       "exchange": "NYSE",
       "price_lower": 0.25,
       "price_upper": 0.25,
-      "current_price": 16.05,
-      "max_profit": -1564.2,
+      "current_price": 16.355,
+      "max_profit": -1594.39,
       "expiry": null,
       "filed_date": "2026-09-18",
       "filing_link": "https://www.sec.gov/Archives/edgar/data/1703079/000121390026101507/"
