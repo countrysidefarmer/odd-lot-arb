@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-02T22:11:40Z",
+  "last_updated": "2026-12-04T01:34:24Z",
   "opportunities": [
     {
       "ticker": "MYPS",
@@ -7,8 +7,8 @@
       "exchange": "NASDAQ",
       "price_lower": 4.3,
       "price_upper": 4.3,
-      "current_price": 5.31,
-      "max_profit": -99.99,
+      "current_price": 5.22,
+      "max_profit": -91.08,
       "expiry": "2026-12-10",
       "filed_date": "2026-11-12",
       "filing_link": "https://www.sec.gov/Archives/edgar/data/1823878/000207709626000313/"
@@ -19,8 +19,8 @@
       "exchange": "NASDAQ",
       "price_lower": 2.05,
       "price_upper": 2.35,
-      "current_price": 1.83,
-      "max_profit": 51.48,
+      "current_price": 1.84,
+      "max_profit": 50.49,
       "expiry": "2026-12-29",
       "filed_date": "2026-11-30",
       "filing_link": "https://www.sec.gov/Archives/edgar/data/1726445/000119312526480850/"
@@ -31,8 +31,8 @@
       "exchange": "NYSE",
       "price_lower": 14.6718,
       "price_upper": 14.6718,
-      "current_price": 13.81,
-      "max_profit": 85.32,
+      "current_price": 13.71,
+      "max_profit": 95.22,
       "expiry": null,
       "filed_date": "2026-09-01",
       "filing_link": "https://www.sec.gov/Archives/edgar/data/1260563/000119312526377910/"
@@ -43,8 +43,8 @@
       "exchange": "NYSE",
       "price_lower": 0.25,
       "price_upper": 0.25,
-      "current_price": 16.08,
-      "max_profit": -1567.17,
+      "current_price": 16.04,
+      "max_profit": -1563.21,
       "expiry": null,
       "filed_date": "2026-09-18",
       "filing_link": "https://www.sec.gov/Archives/edgar/data/1703079/000121390026101507/"
