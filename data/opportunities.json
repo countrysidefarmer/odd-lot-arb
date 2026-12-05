@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-04T01:34:24Z",
+  "last_updated": "2026-12-05T08:36:31Z",
   "opportunities": [
     {
       "ticker": "MYPS",
@@ -7,8 +7,8 @@
       "exchange": "NASDAQ",
       "price_lower": 4.3,
       "price_upper": 4.3,
-      "current_price": 5.22,
-      "max_profit": -91.08,
+      "current_price": 5.21,
+      "max_profit": -90.09,
       "expiry": "2026-12-10",
       "filed_date": "2026-11-12",
       "filing_link": "https://www.sec.gov/Archives/edgar/data/1823878/000207709626000313/"
@@ -31,8 +31,8 @@
       "exchange": "NYSE",
       "price_lower": 14.6718,
       "price_upper": 14.6718,
-      "current_price": 13.71,
-      "max_profit": 95.22,
+      "current_price": 13.54,
+      "max_profit": 112.05,
       "expiry": null,
       "filed_date": "2026-09-01",
       "filing_link": "https://www.sec.gov/Archives/edgar/data/1260563/000119312526377910/"
@@ -43,8 +43,8 @@
       "exchange": "NYSE",
       "price_lower": 0.25,
       "price_upper": 0.25,
-      "current_price": 16.04,
-      "max_profit": -1563.21,
+      "current_price": 15.99,
+      "max_profit": -1558.26,
       "expiry": null,
       "filed_date": "2026-09-18",
       "filing_link": "https://www.sec.gov/Archives/edgar/data/1703079/000121390026101507/"
