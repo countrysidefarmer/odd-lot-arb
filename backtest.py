@@ -41,6 +41,7 @@ from scanner import (
     _valid_price,
     extract_offer_details,
     fetch_primary_document,
+    has_odd_lot_priority,
     parse_hit,
 )
 
@@ -588,6 +589,11 @@ def main():
             )
             if not html:
                 print("  [SKIP] No document", file=sys.stderr)
+                skipped += 1
+                continue
+
+            if not has_odd_lot_priority(html):
+                print("  [SKIP] No odd-lot priority", file=sys.stderr)
                 skipped += 1
                 continue
 

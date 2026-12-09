@@ -98,6 +98,25 @@ _NAV_OFFER_RE = re.compile(
     re.IGNORECASE,
 )
 
+# The EDGAR search only proves the words "odd lot" appear. Closed-end funds often use
+# them to say odd lots get NO priority, or to describe their own bond positions.
+_ODD_LOT = r"odd[\s\-\u2010-\u2015]*lots?"
+_PRORATION = r"pro[\s\-\u2010-\u2015]*ration"
+_NO_ODD_LOT_PRIORITY_RE = re.compile(
+    r"not\s+have\s+any\s+special\s+" + _PRORATION + r"\s+provisions?\s+for\s+" + _ODD_LOT +
+    r"|" + _ODD_LOT + r"\s+tenders?\b[^.]{0,100}?\b(?:are|is|be)\s+(?:still\s+|also\s+)?"
+    r"subject\s+to\s+(?:the\s+same\s+)?" + _PRORATION,
+    re.IGNORECASE,
+)
+_ODD_LOT_TENDER_RE = re.compile(
+    _ODD_LOT + r"(?![\"\u201d]?\s+(?:position|size|securit|bond))", re.IGNORECASE)
+
+
+def has_odd_lot_priority(html):
+    """False if the filing denies odd-lot priority or only mentions odd-lot portfolio positions."""
+    text = _strip_html(html)
+    return not _NO_ODD_LOT_PRIORITY_RE.search(text) and bool(_ODD_LOT_TENDER_RE.search(text))
+
 
 # ---------------------------------------------------------------------------
 # 1. Date range
@@ -729,6 +748,10 @@ def main():
             )
             if not html:
                 print("[SKIP] No document for {}".format(meta["adsh"]), file=sys.stderr)
+                continue
+
+            if not has_odd_lot_priority(html):
+                print("[SKIP] {} has no odd-lot priority".format(meta["ticker"]), file=sys.stderr)
                 continue
 
             offer = extract_offer_details(html)

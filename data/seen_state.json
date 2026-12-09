@@ -1,15 +1,5 @@
 {
   "opportunities": {
-    "0001193125-26-377910": {
-      "ticker": "NFJ",
-      "first_seen": "2026-09-02",
-      "threshold_alerted": true
-    },
-    "0001213900-26-101507": {
-      "ticker": "XFLT",
-      "first_seen": "2026-09-19",
-      "threshold_alerted": false
-    },
     "0002077096-26-000313": {
       "ticker": "MYPS",
       "first_seen": "2026-11-13",
@@ -21,5 +11,5 @@
       "threshold_alerted": false
     }
   },
-  "last_updated": "2026-12-08T11:25:58Z"
+  "last_updated": "2026-12-09T03:03:17Z"
 }

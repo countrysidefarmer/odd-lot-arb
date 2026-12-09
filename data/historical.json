@@ -1,7 +1,7 @@
 {
   "generated_at": "2026-12-09T02:51:33Z",
-  "trade_count": 64,
-  "total_pnl": 24242.08,
+  "trade_count": 61,
+  "total_pnl": 24002.5,
   "trades": [
     {
       "ticker": "FC",
@@ -82,22 +82,6 @@
       "realized_pnl": 2484.9,
       "filing_link": "https://www.sec.gov/Archives/edgar/data/849869/000119312516739187/",
       "amendment_link": "https://www.sec.gov/Archives/edgar/data/849869/000119312516773283/"
-    },
-    {
-      "ticker": "SWZ",
-      "company_name": "SWISS HELVETIA FUND, INC.",
-      "exchange": "NYSE",
-      "price_lower": 12.65,
-      "price_upper": 12.65,
-      "clearing_price": 12.65,
-      "clearing_price_source": "fixed",
-      "t1_price": 11.59,
-      "t1_date": "2017-04-21",
-      "expiry": "2017-04-24",
-      "filed_date": "2017-03-28",
-      "realized_pnl": 104.94,
-      "filing_link": "https://www.sec.gov/Archives/edgar/data/813623/000139834417004033/",
-      "amendment_link": null
     },
     {
       "ticker": "ARQ",
@@ -289,22 +273,6 @@
       "filed_date": "2018-09-14",
       "realized_pnl": 502.92,
       "filing_link": "https://www.sec.gov/Archives/edgar/data/1589526/000104746918006215/",
-      "amendment_link": null
-    },
-    {
-      "ticker": "SWZ",
-      "company_name": "SWISS HELVETIA FUND, INC.",
-      "exchange": "NYSE",
-      "price_lower": 8.17,
-      "price_upper": 8.17,
-      "clearing_price": 8.17,
-      "clearing_price_source": "fixed",
-      "t1_price": 7.47,
-      "t1_date": "2018-11-15",
-      "expiry": "2018-11-16",
-      "filed_date": "2018-10-22",
-      "realized_pnl": 69.3,
-      "filing_link": "https://www.sec.gov/Archives/edgar/data/813623/000119312518304312/",
       "amendment_link": null
     },
     {
@@ -850,22 +818,6 @@
       "realized_pnl": -355.41,
       "filing_link": "https://www.sec.gov/Archives/edgar/data/1309108/000114036125006098/",
       "amendment_link": "https://www.sec.gov/Archives/edgar/data/1309108/000114036125010363/"
-    },
-    {
-      "ticker": "SWZ",
-      "company_name": "Total Return Securities Fund",
-      "exchange": "NYSE",
-      "price_lower": 6.97,
-      "price_upper": 6.97,
-      "clearing_price": 6.97,
-      "clearing_price_source": "fixed",
-      "t1_price": 6.31,
-      "t1_date": "2026-01-16",
-      "expiry": "2026-01-20",
-      "filed_date": "2025-12-19",
-      "realized_pnl": 65.34,
-      "filing_link": "https://www.sec.gov/Archives/edgar/data/813623/000199937125020802/",
-      "amendment_link": null
     },
     {
       "ticker": "YEXT",
