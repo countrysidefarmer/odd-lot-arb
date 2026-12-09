@@ -1,7 +1,9 @@
 name: Update Historical Results
 
 on:
-  workflow_dispatch:   # run manually from GitHub UI whenever you want to add recent results
+  schedule:
+    - cron: '0 6 2 * *'   # 06:00 UTC on the 2nd of each month
+  workflow_dispatch:      # or run manually from the GitHub UI
 
 jobs:
   backtest:
