@@ -39,21 +39,26 @@ EXCHANGE_DISPLAY = {
 
 # Price patterns (tried in order; first match wins)
 _RANGE_TO = re.compile(
-    r"\$\s*(\d{1,4}(?:\.\d{1,2})?)\s+to\s+\$\s*(\d{1,4}(?:\.\d{1,2})?)\s+per\s+[Ss]hare",
+    r"(?:US)?\$\s*(\d{1,4}(?:\.\d{1,2})?)\s+to\s+(?:US)?\$\s*(\d{1,4}(?:\.\d{1,2})?)\s+per\s+[Ss]hare",
     re.IGNORECASE,
 )
 _RANGE_NOT_GT = re.compile(
-    r"not\s+(?:greater|more)\s+than\s+\$\s*(\d{1,4}(?:\.\d{1,2})?)"
-    r"\s+nor\s+less\s+than\s+\$\s*(\d{1,4}(?:\.\d{1,2})?)",
+    r"not\s+(?:greater|more)\s+than\s+(?:US)?\$\s*(\d{1,4}(?:\.\d{1,2})?)"
+    r"(?:\s+per\s+[\w ]{1,40}?)?,?\s+(?:nor|and|or)\s+(?:not\s+)?less\s+than\s+(?:US)?\$\s*(\d{1,4}(?:\.\d{1,2})?)",
+    re.IGNORECASE,
+)
+_RANGE_NOT_LT = re.compile(
+    r"not\s+less\s+than\s+(?:US)?\$\s*(\d{1,4}(?:\.\d{1,2})?)(?:\s+per\s+[\w ]{1,40}?)?"
+    r",?\s+(?:nor|and|or)\s+(?:not\s+)?(?:greater|more)\s+than\s+(?:US)?\$\s*(\d{1,4}(?:\.\d{1,2})?)",
     re.IGNORECASE,
 )
 _RANGE_BETWEEN = re.compile(
-    r"between\s+\$\s*(\d{1,4}(?:\.\d{1,2})?)\s+and\s+\$\s*(\d{1,4}(?:\.\d{1,2})?)"
+    r"between\s+(?:US)?\$\s*(\d{1,4}(?:\.\d{1,2})?)\s+and\s+(?:US)?\$\s*(\d{1,4}(?:\.\d{1,2})?)"
     r"\s+per\s+[Ss]hare",
     re.IGNORECASE,
 )
 _FIXED = re.compile(
-    r"\$\s*(\d{1,4}(?:\.\d{1,2})?)\s+per\s+[Ss]hare",
+    r"(?:US)?\$\s*(\d{1,4}(?:\.\d{1,2})?)\s+per\s+[Ss]hare",
     re.IGNORECASE,
 )
 # Month name group reused across patterns
@@ -368,6 +373,13 @@ def extract_offer_details(html):
         m = _RANGE_NOT_GT.search(text)
         if m:
             hi, lo = float(m.group(1)), float(m.group(2))
+            if _valid_price(lo) and _valid_price(hi):
+                price_lower, price_upper = min(lo, hi), max(lo, hi)
+
+    if price_upper is None:
+        m = _RANGE_NOT_LT.search(text)
+        if m:
+            lo, hi = float(m.group(1)), float(m.group(2))
             if _valid_price(lo) and _valid_price(hi):
                 price_lower, price_upper = min(lo, hi), max(lo, hi)
 

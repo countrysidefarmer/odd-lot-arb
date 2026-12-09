@@ -31,6 +31,7 @@ from scanner import (
     VALID_EXCHANGES,
     YAHOO_CHART_URL,
     _YAHOO_HEADERS,
+    _DATE_GROUP,
     _make_session,
     _parse_date,
     _pick_offer_document,
@@ -152,44 +153,44 @@ def _fetch_submissions_amendments(session, padded_cik):
 
 # Pattern 1: explicit "clearing price" mention
 _CP_CLEARING = re.compile(
-    r'clearing\s+price.{0,200}?\$\s*(\d{1,4}(?:\.\d{1,2})?)',
+    r'clearing\s+price.{0,200}?(?:US)?\$\s*(\d{1,4}(?:\.\d{1,2})?)',
     re.IGNORECASE,
 )
 # Pattern 2: "accepted for payment/purchase ... at [a price of] $X per [Class A] Share"
 _CP_ACCEPTED = re.compile(
     r'accepted\s+for\s+(?:payment|purchase).{0,300}?'
-    r'at\s+(?:a\s+(?:purchase\s+)?price\s+of\s+)?\$\s*(\d{1,4}(?:\.\d{1,2})?)\s+per\s+(?:\w+\s+)*[Ss]hare',
+    r'at\s+(?:a\s+(?:purchase\s+)?price\s+of\s+)?(?:US)?\$\s*(\d{1,4}(?:\.\d{1,2})?)\s+per\s+(?:\w+\s+)*(?:[Ss]hare|ADS)',
     re.IGNORECASE,
 )
 # Pattern 3: "Purchase Price ... determined to be $X"
 _CP_DETERMINED = re.compile(
-    r'[Pp]urchase\s+[Pp]rice.{0,300}?determined.{0,200}?\$\s*(\d{1,4}(?:\.\d{1,2})?)',
+    r'[Pp]urchase\s+[Pp]rice.{0,300}?determined.{0,200}?(?:US)?\$\s*(\d{1,4}(?:\.\d{1,2})?)',
     re.IGNORECASE,
 )
 # Pattern 4: "[final] purchase price of $X [per share]"  (catches CRAI, CNNE)
 _CP_PURCHASE_OF = re.compile(
-    r'(?:final\s+)?purchase\s+price\s+of\s+\$\s*(\d{1,4}(?:\.\d{1,2})?)',
+    r'(?:final\s+)?purchase\s+price\s+of\s+(?:US)?\$\s*(\d{1,4}(?:\.\d{1,2})?)',
     re.IGNORECASE,
 )
 # Pattern 5: "at a price of $X per [Class A/B/C] Share"  (catches RAMP, AMCX)
 _CP_AT_PRICE = re.compile(
-    r'at\s+a\s+price\s+of\s+\$\s*(\d{1,4}(?:\.\d{1,2})?)\s+per\s+(?:\w+\s+)*[Ss]hare',
+    r'at\s+a\s+price\s+of\s+(?:US)?\$\s*(\d{1,4}(?:\.\d{1,2})?)\s+per\s+(?:\w+\s+)*(?:[Ss]hare|ADS)',
     re.IGNORECASE,
 )
 # Pattern 6: "acquired/purchased ... at [a price of] $X per [Class A] Share"  (catches RGP)
 _CP_ACQUIRED = re.compile(
     r'(?:acquired|purchased).{0,200}?'
-    r'at\s+(?:a\s+price\s+of\s+)?\$\s*(\d{1,4}(?:\.\d{1,2})?)\s+per\s+(?:\w+\s+)*[Ss]hare',
+    r'at\s+(?:a\s+price\s+of\s+)?(?:US)?\$\s*(\d{1,4}(?:\.\d{1,2})?)\s+per\s+(?:\w+\s+)*(?:[Ss]hare|ADS)',
     re.IGNORECASE,
 )
 # Pattern 7: "will pay/purchase $X per [Class A] Share"
 _CP_WILL_PAY = re.compile(
-    r'will\s+(?:pay|purchase)\s+\$\s*(\d{1,4}(?:\.\d{1,2})?)\s+per\s+(?:\w+\s+)*[Ss]hare',
+    r'will\s+(?:pay|purchase)\s+(?:US)?\$\s*(\d{1,4}(?:\.\d{1,2})?)\s+per\s+(?:\w+\s+)*(?:[Ss]hare|ADS)',
     re.IGNORECASE,
 )
 # Pattern 8: generic "$X per [Class A] Share" — last resort
 _CP_GENERIC = re.compile(
-    r'\$\s*(\d{1,4}(?:\.\d{1,2})?)\s+per\s+(?:\w+\s+)*[Ss]hare',
+    r'(?:US)?\$\s*(\d{1,4}(?:\.\d{1,2})?)\s+per\s+(?:\w+\s+)*(?:[Ss]hare|ADS)',
     re.IGNORECASE,
 )
 
@@ -394,6 +395,50 @@ def find_clearing_price_from_submissions(session, cik, expiry, price_lower, pric
 
 
 # ---------------------------------------------------------------------------
+# Offer extensions
+# ---------------------------------------------------------------------------
+
+_EXPIRED_ON_RE = re.compile(r"\bexpired\b.{0,120}?" + _DATE_GROUP, re.IGNORECASE)
+_EXTENDED_TO_RE = re.compile(
+    r"\bexten(?:d|ds|ded|ding|sion)\b.{0,250}?\b(?:until|to)\b.{0,80}?" + _DATE_GROUP,
+    re.IGNORECASE,
+)
+
+
+def find_final_expiry(session, cik, filed_date, expiry):
+    """
+    Return the actual expiry after any extensions announced in SC TO-I/A filings.
+    Falls back to the original expiry when no later date is found.
+    """
+    final = expiry
+    amendments = sorted(_fetch_submissions_amendments(session, str(int(cik)).zfill(10)),
+                        key=lambda a: a["filed_date"])
+    for a in amendments:
+        filed = date.fromisoformat(a["filed_date"])
+        # An extension must be announced by about the then-current expiry;
+        # anything much later belongs to a different offer.
+        if filed < filed_date or filed > final + timedelta(days=14):
+            continue
+        adsh = a["accession"]
+        clean_adsh = adsh.replace("-", "")
+        agent_cik = str(int(adsh.split("-")[0]))
+        html = fetch_primary_document(session, cik, adsh, clean_adsh, agent_cik=agent_cik,
+                                      direct_filename=a["primary_doc"] or None)
+        docs = ([html] if html else []) + _fetch_exhibit_htmls(
+            session, cik, agent_cik, adsh, clean_adsh)
+        for doc in docs:
+            text = _strip_html(doc)
+            for pat in (_EXPIRED_ON_RE, _EXTENDED_TO_RE):
+                for m in pat.finditer(text):
+                    d = _parse_date(m.group(1))
+                    if d and final < d <= final + timedelta(days=60):
+                        print("  [INFO] Expiry extended {} -> {} (per {})".format(
+                            final, d, adsh), file=sys.stderr)
+                        final = d
+    return final
+
+
+# ---------------------------------------------------------------------------
 # Historical price from Yahoo Finance
 # ---------------------------------------------------------------------------
 
@@ -477,13 +522,16 @@ def main():
     end = today.isoformat()
 
     if incremental:
-        start = (today - timedelta(days=60)).isoformat()
-        existing_trades = []
-        if JSON_PATH.exists():
-            existing_trades = json.loads(JSON_PATH.read_text()).get("trades", [])
+        # Resume from the last run, not a fixed window, so a long gap between runs
+        # never drops offers. The 120-day overlap covers offers that were filed
+        # before the last run but were still open, or had no results, at the time.
+        existing = json.loads(JSON_PATH.read_text())
+        existing_trades = existing["trades"]
+        last_run = date.fromisoformat(existing["generated_at"][:10])
+        start = (last_run - timedelta(days=120)).isoformat()
         existing_keys = {(t["ticker"], t["expiry"]) for t in existing_trades}
-        print("[INFO] Incremental mode: scanning last 60 days; {} trades already recorded".format(
-            len(existing_trades)), file=sys.stderr)
+        print("[INFO] Incremental mode: scanning since {}; {} trades already recorded".format(
+            start, len(existing_trades)), file=sys.stderr)
     else:
         start = BACKTEST_START
         existing_trades = []
@@ -497,6 +545,10 @@ def main():
     # Group SC TO-I hits by accession number (EDGAR returns one hit per exhibit)
     filings = {}
     for hit in filing_hits:
+        # The search also returns SC TO-I/A amendments. Their press releases would be
+        # misread as new fixed-price offers; they are consulted separately below.
+        if hit.get("_source", {}).get("form") == "SC TO-I/A":
+            continue
         meta = parse_hit(hit)
         if not meta:
             continue
@@ -568,6 +620,19 @@ def main():
             exchange = get_exchange(ticker)
             if not exchange:
                 print("  [SKIP] Not on NYSE/NASDAQ/AMEX", file=sys.stderr)
+                skipped += 1
+                continue
+
+            # Use the real expiry if the offer was extended
+            expiry = find_final_expiry(session, cik, meta["filed_date"], expiry)
+            if expiry >= today:
+                print("  [SKIP] Offer extended, not yet expired ({})".format(expiry),
+                      file=sys.stderr)
+                skipped += 1
+                continue
+            if (ticker, expiry.isoformat()) in existing_keys:
+                print("  [SKIP] Already in historical ({} {})".format(ticker, expiry),
+                      file=sys.stderr)
                 skipped += 1
                 continue
 
