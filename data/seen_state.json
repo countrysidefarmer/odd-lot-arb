@@ -4,7 +4,12 @@
       "ticker": "SEER",
       "first_seen": "2026-12-01",
       "threshold_alerted": false
+    },
+    "0001140361-26-047914": {
+      "ticker": "BARK",
+      "first_seen": "2026-12-14",
+      "threshold_alerted": true
     }
   },
-  "last_updated": "2026-12-13T13:58:05Z"
+  "last_updated": "2026-12-14T14:59:53Z"
 }
