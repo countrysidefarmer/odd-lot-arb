@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-14T14:59:53Z",
+  "last_updated": "2026-12-15T19:54:15Z",
   "opportunities": [
     {
       "ticker": "SEER",
@@ -7,8 +7,8 @@
       "exchange": "NASDAQ",
       "price_lower": 2.05,
       "price_upper": 2.35,
-      "current_price": 1.88,
-      "max_profit": 46.53,
+      "current_price": 1.925,
+      "max_profit": 42.08,
       "expiry": "2026-12-29",
       "filed_date": "2026-11-30",
       "filing_link": "https://www.sec.gov/Archives/edgar/data/1726445/000119312526480850/"
@@ -19,8 +19,8 @@
       "exchange": "NYSE",
       "price_lower": 9.5,
       "price_upper": 10.75,
-      "current_price": 9.23,
-      "max_profit": 150.48,
+      "current_price": 9.635,
+      "max_profit": 110.39,
       "expiry": "2027-02-18",
       "filed_date": "2026-12-14",
       "filing_link": "https://www.sec.gov/Archives/edgar/data/1819574/000114036126047914/"
