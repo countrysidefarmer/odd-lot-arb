@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-16T11:58:22Z",
+  "last_updated": "2026-12-17T06:44:46Z",
   "opportunities": [
     {
       "ticker": "SEER",
@@ -7,8 +7,8 @@
       "exchange": "NASDAQ",
       "price_lower": 2.05,
       "price_upper": 2.35,
-      "current_price": 1.92,
-      "max_profit": 42.57,
+      "current_price": 1.93,
+      "max_profit": 41.58,
       "expiry": "2026-12-29",
       "filed_date": "2026-11-30",
       "filing_link": "https://www.sec.gov/Archives/edgar/data/1726445/000119312526480850/"
@@ -19,11 +19,23 @@
       "exchange": "NYSE",
       "price_lower": 9.5,
       "price_upper": 10.75,
-      "current_price": 9.57,
-      "max_profit": 116.82,
+      "current_price": 9.51,
+      "max_profit": 122.76,
       "expiry": "2027-02-18",
       "filed_date": "2026-12-14",
       "filing_link": "https://www.sec.gov/Archives/edgar/data/1819574/000114036126047914/"
+    },
+    {
+      "ticker": "BARK",
+      "company_name": "Bark, Inc.",
+      "exchange": "NYSE",
+      "price_lower": 9.5,
+      "price_upper": 10.5,
+      "current_price": 9.51,
+      "max_profit": 98.01,
+      "expiry": "2027-02-18",
+      "filed_date": "2026-12-16",
+      "filing_link": "https://www.sec.gov/Archives/edgar/data/1819574/000114036126048361/"
     }
   ]
 }

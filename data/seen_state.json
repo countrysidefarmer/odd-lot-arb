@@ -9,7 +9,12 @@
       "ticker": "BARK",
       "first_seen": "2026-12-14",
       "threshold_alerted": true
+    },
+    "0001140361-26-048361": {
+      "ticker": "BARK",
+      "first_seen": "2026-12-17",
+      "threshold_alerted": false
     }
   },
-  "last_updated": "2026-12-16T11:58:22Z"
+  "last_updated": "2026-12-17T06:44:46Z"
 }
