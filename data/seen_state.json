@@ -14,7 +14,12 @@
       "ticker": "BARK",
       "first_seen": "2026-12-17",
       "threshold_alerted": false
+    },
+    "0001193125-26-503422": {
+      "ticker": "GTE",
+      "first_seen": "2026-12-19",
+      "threshold_alerted": true
     }
   },
-  "last_updated": "2026-12-18T06:00:00Z"
+  "last_updated": "2026-12-19T05:48:37Z"
 }
