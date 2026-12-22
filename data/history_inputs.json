@@ -1,0 +1,9 @@
+{
+  "start": "2016-01-01", "end": "2026-12-09", "complete_universe": false,
+  "cases": [],
+  "coverage_notes": "The legacy 61-row sample omitted failures and used prior closes. No executable historical entry, broker cutoff or investor withholding evidence is available for a full strategy replay. The examples use SEC-confirmed clears, the archived T-1 close plus one cent and a $1 buy commission. Actual settlement dates are unknown.",
+  "close_proxies": [
+    {"ticker":"VRTS","date":"2016-06-07","close":81.28,"split_factor":1,"actual_clear":82.50,"source_url":"https://www.sec.gov/Archives/edgar/data/883237/000088323716000006/vrts0630201610-q.htm"},
+    {"ticker":"SLGN","date":"2016-11-14","close":25.65,"split_factor":2,"actual_clear":50.75,"source_url":"https://www.sec.gov/Archives/edgar/data/849869/000084986917000009/slgn-2016x1231x10k.htm","split_source":"https://www.sec.gov/Archives/edgar/data/849869/000084986917000020/pr050417.htm"}
+  ]
+}
