@@ -1,0 +1,56 @@
+worst 1-before: [(np.float64(-39.0), 'FC', '2001-11-26', True), (np.float64(-14.8), 'MGM', '2020-02-13', True), (np.float64(-7.8), 'MBUU', '2015-03-13', False), (np.float64(-6.8), 'CORT', '2021-11-08', False), (np.float64(-5.2), 'AMCX', '2020-09-16', False), (np.float64(-4.0), 'TNET', '2022-02-17', False), (np.float64(-3.3), 'DVA', '2019-07-22', False), (np.float64(-3.0), 'OPXS', '2022-08-18', False)]
+worst filing  : [(np.float64(-85.0), 'ELAB', '2024-10-04', True), (np.float64(-51.2), 'MGM', '2020-02-13', True), (np.float64(-37.8), 'FC', '2001-11-26', True), (np.float64(-21.9), 'LTC', '2002-09-23', True), (np.float64(-9.4), 'CORT', '2021-11-08', False), (np.float64(-8.1), 'HD', '2007-07-10', False), (np.float64(-8.0), 'AMCX', '2020-09-16', False), (np.float64(-8.0), 'MBUU', '2015-03-13', False)]
+
+PAIRED filing minus 1-before
+market-hedged SPY                  n=209 mean  +0.33% [-0.95, +1.33] med  +0.25% win  53% p=0.5706 rank-p=0.0157 trim10 +0.73%
+market-hedged IWM                  n=209 mean  +0.27% [-1.19, +1.41] med  +0.04% win  50% p=0.6809 rank-p=0.1060 trim10 +0.68%
+price >= $1, unhedged              n=203 mean  +1.38% [+0.56, +2.16] med  +1.83% win  66% p=0.0008 rank-p=0.0000 trim10 +1.70%
+price >= $1, hedged SPY            n=203 mean  +0.79% [+0.04, +1.55] med  +0.42% win  54% p=0.0392 rank-p=0.0069 trim10 +0.81%
+price >= $1, hedged IWM            n=203 mean  +0.79% [-0.07, +1.69] med  +0.19% win  51% p=0.0864 rank-p=0.0539 trim10 +0.79%
+
+ALL ENTRIES vs 1-before, price >= $1, hedged IWM, Holm over 8
+filing close                       n=203 mean  +0.79% [-0.07, +1.69] med  +0.19% win  51% p=0.0864 rank-p=0.0539 trim10 +0.79% holm=0.345
++1 day                             n=203 mean  +0.59% [-0.25, +1.45] med  +0.00% win  50% p=0.1723 rank-p=0.0751 trim10 +0.70% holm=0.517
++3 days                            n=203 mean  +0.82% [+0.04, +1.59] med  +0.00% win  49% p=0.0374 rank-p=0.0190 trim10 +0.84% holm=0.187
++5 days                            n=203 mean  +0.95% [+0.22, +1.72] med  +0.48% win  54% p=0.0139 rank-p=0.0023 trim10 +0.82% holm=0.097
+10 before expiry                   n=203 mean  +0.96% [+0.23, +1.68] med  +0.53% win  54% p=0.0110 rank-p=0.0008 trim10 +0.83% holm=0.088
+5 before                           n=203 mean  +0.74% [+0.16, +1.36] med  +0.46% win  56% p=0.0180 rank-p=0.0002 trim10 +0.65% holm=0.108
+3 before                           n=203 mean  +0.11% [-0.33, +0.49] med  +0.00% win  43% p=0.6148 rank-p=0.4288 trim10 +0.13% holm=1.000
+2 before                           n=203 mean  -0.02% [-0.37, +0.27] med  +0.00% win  42% p=0.8924 rank-p=0.7268 trim10 +0.05% holm=1.000
+
+DOLLARS filing minus 1-before
+largest [('WTM', '2022', 4107), ('MGM', '2020', -1346), ('WTM', '2011', 1103), ('WTM', '2017', 788), ('WHR', '2018', 763), ('CACC', '2011', 740), ('UPBD', '2003', 667), ('CRAI', '2021', 636)]
+drop top 0 mean $71.6 median $24.8 p=0.0021
+drop top 5 mean $46.8 median $23.3 p=0.0000
+drop top 10 mean $37.5 median $20.4 p=0.0000
+hedged $: mean 52.5 median 2.4 p=0.3875
+
+IS THE LATE TRADE REAL? 1-before, price >= $1
+10bp top                           n=163 mean  +2.18% [+1.27, +3.12] med  +1.50% win  82% p=0.0000 rank-p=0.0000 trim10 +1.71%
+10bp floor                         n= 50 mean  +3.74% [+1.02, +6.45] med  +2.07% win  96% p=0.0099 rank-p=0.0000 trim10 +3.19%
+25bp top                           n=157 mean  +2.12% [+1.18, +3.04] med  +1.46% win  82% p=0.0000 rank-p=0.0000 trim10 +1.66%
+25bp floor                         n= 46 mean  +3.81% [+0.84, +6.71] med  +1.96% win  96% p=0.0153 rank-p=0.0000 trim10 +3.46%
+50bp top                           n=153 mean  +1.92% [+0.93, +2.90] med  +1.23% win  81% p=0.0002 rank-p=0.0000 trim10 +1.46%
+50bp floor                         n= 44 mean  +3.57% [+0.38, +6.61] med  +1.71% win  95% p=0.0289 rank-p=0.0000 trim10 +3.22%
+100bp top                          n=137 mean  +1.93% [+1.05, +2.94] med  +0.95% win  72% p=0.0001 rank-p=0.0000 trim10 +1.20%
+100bp floor                        n= 35 mean  +5.05% [+2.41, +8.13] med  +2.14% win  97% p=0.0020 rank-p=0.0000 trim10 +3.90%
+
+BY WHERE THE PRICE SITS IN THE RANGE (Dutch only), 1-before and at filing
+1 before, position below-0         n= 16 mean  +4.88% [+0.32, +10.29] med  +2.41% win  94% p=0.0863 rank-p=0.0034 trim10 +3.93% worst -15%
+1 before, position 0-0.5           n= 30 mean  +2.27% [+0.43, +4.46] med  +1.31% win  63% p=0.0370 rank-p=0.0345 trim10 +1.49% worst -7%
+1 before, position 0.5-1           n= 83 mean  +1.21% [+0.70, +1.74] med  +1.40% win  81% p=0.0000 rank-p=0.0000 trim10 +1.24% worst -8%
+filing, position below-0           n= 11 mean  +9.03% [+3.90, +15.41] med  +4.61% win 100% p=0.0160 rank-p=0.0010 trim10 +7.34% worst 1%
+filing, position 0-0.5             n= 50 mean  +3.22% [+1.64, +5.00] med  +2.78% win  72% p=0.0007 rank-p=0.0006 trim10 +3.00% worst -8%
+filing, position 0.5-1             n= 88 mean  +2.54% [+0.93, +3.77] med  +3.52% win  85% p=0.0010 rank-p=0.0000 trim10 +3.26% worst -51%
+
+LOSERS
+filing top trades 189 losers 15% avg loss -7.2% worst -51%
+filing floor trades 51 losers 4% avg loss -29.9% worst -38%
+5 before top trades 170 losers 13% avg loss -4.1% worst -25%
+5 before floor trades 51 losers 4% avg loss -23.6% worst -25%
+3 before top trades 168 losers 16% avg loss -4.6% worst -39%
+3 before floor trades 50 losers 6% avg loss -25.3% worst -39%
+1 before top trades 163 losers 18% avg loss -3.9% worst -39%
+1 before floor trades 50 losers 4% avg loss -26.9% worst -39%
+
+detectable at 80% power: about 1.3%

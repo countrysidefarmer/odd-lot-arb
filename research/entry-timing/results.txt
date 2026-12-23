@@ -1,0 +1,76 @@
+screen: 504 candidates; {'no odd-lot priority': 106, 'NAV-priced fund': 89, 'price history does not match filing quote': 33, 'no quoted share price to verify against': 32, 'offer below market when filed': 12, 'no price found': 5, 'price implies another security (e.g. preferred)': 5, 'window incomplete or not yet expired': 3, 'manual: odd-lot priority limited to holders before the offer': 2}
+usable 217 | known payoff 205 | terminated 4
+
+A. PRICE DRIFT, filing close -> day before expiry (positive = early buyer paid less). Needs no payoff assumption.
+raw                                n=215 mean  +1.66% [+0.70, +2.60] med  +1.96% win  69% p=0.0007 rank-p=0.0000 trim10 +1.85%
+minus SPY                          n=215 mean  +0.86% [-0.03, +1.80] med  +0.63% win  57% p=0.0661 rank-p=0.0098 trim10 +0.80%
+minus IWM                          n=215 mean  +0.77% [-0.34, +1.87] med  +0.51% win  55% p=0.1769 rank-p=0.0575 trim10 +0.82%
+pre-announced: first news->filing  n= 79 mean  +0.96% [+0.11, +1.87] med  +0.47% win  63% p=0.0347 rank-p=0.0282 trim10 +0.82%
+day before filing -> filing close  n=215 mean  +4.96% [+3.99, +6.01] med  +3.08% win  79% p=0.0000 rank-p=0.0000 trim10 +4.03%
+   by step, minus IWM, Holm-adjusted over the 8 steps
+   filing close -> +1 day             n=215 mean  -0.07% [-0.46, +0.26] med  +0.07% win  53% p=0.6958 rank-p=0.5624 trim10 +0.06% holm=1.000
+   +1 day -> +3 days                  n=215 mean  -0.03% [-0.31, +0.26] med  -0.32% win  45% p=0.8334 rank-p=0.1903 trim10 -0.15% holm=1.000
+   +3 days -> +5 days                 n=215 mean  +0.07% [-0.24, +0.37] med  -0.05% win  49% p=0.6633 rank-p=0.8258 trim10 +0.03% holm=1.000
+   +5 days -> 10 before expiry        n=215 mean  -0.04% [-0.51, +0.43] med  -0.15% win  49% p=0.8743 rank-p=0.8420 trim10 -0.02% holm=1.000
+   10 before expiry -> 5 before       n=215 mean  +0.23% [-0.22, +0.64] med  +0.29% win  53% p=0.2955 rank-p=0.0971 trim10 +0.33% holm=1.000
+   5 before -> 3 before               n=215 mean  +0.26% [-0.01, +0.53] med  +0.20% win  55% p=0.0621 rank-p=0.0505 trim10 +0.27% holm=0.490
+   3 before -> 2 before               n=215 mean  +0.25% [+0.00, +0.51] med  +0.17% win  56% p=0.0613 rank-p=0.0922 trim10 +0.14% holm=0.490
+   2 before -> 1 before               n=215 mean  +0.12% [-0.10, +0.34] med  -0.08% win  49% p=0.3052 rank-p=0.7032 trim10 +0.05% holm=1.000
+
+B. BUY IF BELOW THE TOP PRICE: 209 offers, 4 terminated, net of 10bp each way
+filing close                       n=195 mean  +3.00% [+1.47, +4.26] med  +3.45% win  85% p=0.0000 rank-p=0.0000 trim10 +3.65% | $134/trade $26035 total worst -85% sd 9.8% 21 sessions 0.15%/session
++1 day                             n=193 mean  +2.76% [+1.21, +4.03] med  +3.25% win  83% p=0.0002 rank-p=0.0000 trim10 +3.49% | $130/trade $25091 total worst -84% sd 9.8% 19 sessions 0.14%/session
++3 days                            n=188 mean  +2.63% [+1.08, +3.97] med  +2.87% win  84% p=0.0005 rank-p=0.0000 trim10 +3.38% | $122/trade $22935 total worst -84% sd 9.9% 17 sessions 0.15%/session
++5 days                            n=183 mean  +2.71% [+1.26, +4.00] med  +3.05% win  84% p=0.0002 rank-p=0.0000 trim10 +3.12% | $112/trade $20464 total worst -83% sd 9.5% 16 sessions 0.17%/session
+10 before expiry                   n=176 mean  +3.16% [+2.16, +4.11] med  +2.96% win  87% p=0.0000 rank-p=0.0000 trim10 +3.22% | $131/trade $23118 total worst -39% sd 7.1% 10 sessions 0.32%/session
+5 before                           n=176 mean  +2.73% [+1.88, +3.61] med  +2.01% win  87% p=0.0000 rank-p=0.0000 trim10 +2.48% | $112/trade $19647 total worst -25% sd 6.0% 5 sessions 0.55%/session
+3 before                           n=174 mean  +2.38% [+1.41, +3.32] med  +1.77% win  84% p=0.0000 rank-p=0.0000 trim10 +2.20% | $81/trade $14144 total worst -39% sd 6.5% 3 sessions 0.79%/session
+2 before                           n=172 mean  +2.23% [+1.27, +3.20] med  +1.59% win  84% p=0.0000 rank-p=0.0000 trim10 +2.02% | $74/trade $12808 total worst -39% sd 6.6% 2 sessions 1.11%/session
+1 before                           n=167 mean  +2.19% [+1.29, +3.09] med  +1.50% win  83% p=0.0000 rank-p=0.0000 trim10 +1.74% | $66/trade $11074 total worst -39% sd 6.2% 1 sessions 2.19%/session
+  PAIRED % filing - 1 before       n=209 mean  +1.05% [-0.19, +2.07] med  +1.82% win  67% p=0.0691 rank-p=0.0000 trim10 +1.73%
+  PAIRED $ per offer filing - 1 before: mean $71.6 [33.0, 121.6] p=0.0021
+  each entry vs 1-before, raw p: ['filing close 0.069', '+1 day 0.166', '+3 days 0.279', '+5 days 0.277', '10 before expiry 0.018', '5 before 0.064', '3 before 0.266', '2 before 0.621']
+
+C. BUY ONLY IF BELOW THE BOTTOM PRICE (or the fixed price): 209 offers, 4 terminated, net of 10bp each way
+filing close                       n= 53 mean  +3.42% [-1.17, +7.01] med  +3.92% win  94% p=0.1169 rank-p=0.0000 trim10 +5.09% | $91/trade $4840 total worst -85% sd 15.5% 22 sessions 0.16%/session
++1 day                             n= 52 mean  +3.17% [-1.45, +6.73] med  +3.89% win  94% p=0.1482 rank-p=0.0000 trim10 +4.91% | $90/trade $4702 total worst -84% sd 15.4% 20 sessions 0.16%/session
++3 days                            n= 49 mean  +3.02% [-1.87, +6.85] med  +3.83% win  94% p=0.1935 rank-p=0.0000 trim10 +5.08% | $82/trade $4023 total worst -84% sd 15.8% 18 sessions 0.17%/session
++5 days                            n= 48 mean  +3.79% [-0.98, +7.45] med  +3.80% win  96% p=0.0902 rank-p=0.0000 trim10 +4.83% | $73/trade $3517 total worst -83% sd 15.0% 17 sessions 0.23%/session
+10 before expiry                   n= 51 mean  +3.77% [+0.43, +6.59] med  +3.53% win  92% p=0.0210 rank-p=0.0000 trim10 +4.61% | $101/trade $5147 total worst -39% sd 11.3% 10 sessions 0.38%/session
+5 before                           n= 53 mean  +3.47% [+0.83, +6.00] med  +2.16% win  94% p=0.0106 rank-p=0.0000 trim10 +3.36% | $85/trade $4518 total worst -25% sd 9.4% 5 sessions 0.69%/session
+3 before                           n= 52 mean  +2.94% [-0.12, +5.76] med  +2.11% win  92% p=0.0515 rank-p=0.0000 trim10 +3.34% | $51/trade $2635 total worst -39% sd 10.5% 3 sessions 0.98%/session
+2 before                           n= 53 mean  +2.98% [+0.07, +5.76] med  +2.10% win  94% p=0.0467 rank-p=0.0000 trim10 +3.20% | $52/trade $2773 total worst -39% sd 10.5% 2 sessions 1.49%/session
+1 before                           n= 51 mean  +3.74% [+0.90, +6.35] med  +2.10% win  96% p=0.0085 rank-p=0.0000 trim10 +3.20% | $76/trade $3865 total worst -39% sd 9.6% 1 sessions 3.74%/session
+  PAIRED % filing - 1 before       n=209 mean  -0.05% [-1.21, +0.83] med  +0.00% win  18% p=0.9294 rank-p=0.0742 trim10 +0.15%
+  PAIRED $ per offer filing - 1 before: mean $4.7 [-5.2, 15.8] p=0.3762
+  each entry vs 1-before, raw p: ['filing close 0.929', '+1 day 0.806', '+3 days 0.680', '+5 days 0.934', '10 before expiry 0.984', '5 before 0.903', '3 before 0.358', '2 before 0.312']
+
+D. ROBUSTNESS
+paired  2001-2012                  n= 77 mean  +1.58% [+0.08, +2.94] med  +1.83% win  71% p=0.0354 rank-p=0.0005 trim10 +1.81%
+drift   2001-2012                  n= 79 mean  +0.42% [-0.86, +1.60] med  -0.03% win  49% p=0.5106 rank-p=0.7731 trim10 +0.27%
+  1-before top  2001-2012          n= 56 mean  +2.61% [+0.67, +4.25] med  +2.26% win  89% p=0.0082 rank-p=0.0000 trim10 +2.71%
+  1-before floor  2001-2012        n= 19 mean  +1.85% [-3.92, +5.52] med  +3.04% win  95% p=0.4687 rank-p=0.0012 trim10 +3.48%
+paired  2013-2019                  n= 71 mean  +1.44% [+0.74, +2.16] med  +0.97% win  63% p=0.0003 rank-p=0.0001 trim10 +1.46%
+drift   2013-2019                  n= 72 mean  +0.62% [-0.58, +1.81] med  +0.34% win  54% p=0.3116 rank-p=0.2570 trim10 +0.64%
+  1-before top  2013-2019          n= 63 mean  +1.28% [+0.53, +2.13] med  +1.22% win  81% p=0.0040 rank-p=0.0001 trim10 +1.08%
+  1-before floor  2013-2019        n= 18 mean  +3.00% [+1.31, +5.34] med  +1.34% win 100% p=0.0198 rank-p=0.0000 trim10 +1.99%
+paired  2020-2026                  n= 61 mean  -0.06% [-3.88, +2.64] med  +2.17% win  64% p=0.9700 rank-p=0.0075 trim10 +1.87%
+drift   2020-2026                  n= 64 mean  +1.37% [-1.78, +4.48] med  +2.00% win  62% p=0.3979 rank-p=0.1486 trim10 +1.58%
+  1-before top  2020-2026          n= 48 mean  +2.90% [+1.02, +5.09] med  +1.53% win  77% p=0.0086 rank-p=0.0011 trim10 +1.87%
+  1-before floor  2020-2026        n= 14 mean  +7.27% [+1.41, +13.50] med  +4.13% win  93% p=0.0469 rank-p=0.0052 trim10 +6.56%
+paired  fixed price                n= 48 mean  -0.63% [-5.39, +2.51] med  +1.26% win  65% p=0.7572 rank-p=0.0055 trim10 +1.32%
+drift   fixed price                n= 47 mean  -0.02% [-2.71, +2.18] med  -0.36% win  45% p=0.9850 rank-p=0.7973 trim10 +0.56%
+  1-before top  fixed price        n= 34 mean  +3.30% [-0.15, +6.16] med  +2.11% win  97% p=0.0509 rank-p=0.0000 trim10 +3.24%
+  1-before floor  fixed price      n= 34 mean  +3.30% [-0.15, +6.16] med  +2.11% win  97% p=0.0509 rank-p=0.0000 trim10 +3.24%
+paired  Dutch auction              n=161 mean  +1.55% [+0.65, +2.41] med  +1.95% win  67% p=0.0009 rank-p=0.0000 trim10 +1.80%
+drift   Dutch auction              n=168 mean  +0.99% [-0.19, +2.25] med  +0.91% win  58% p=0.1104 rank-p=0.0520 trim10 +0.90%
+  1-before top  Dutch auction      n=133 mean  +1.91% [+1.10, +2.81] med  +1.42% win  79% p=0.0000 rank-p=0.0000 trim10 +1.47%
+  1-before floor  Dutch auction    n= 17 mean  +4.63% [+0.24, +9.77] med  +2.03% win  94% p=0.0838 rank-p=0.0021 trim10 +3.71%
+paired  ADV < $5m                  n=104 mean  +1.70% [-0.51, +3.37] med  +1.99% win  72% p=0.0930 rank-p=0.0000 trim10 +2.51%
+drift   ADV < $5m                  n=103 mean  +0.67% [-1.08, +2.31] med  +0.14% win  51% p=0.4386 rank-p=0.3997 trim10 +0.65%
+  1-before top  ADV < $5m          n= 80 mean  +3.12% [+1.34, +4.82] med  +2.07% win  88% p=0.0006 rank-p=0.0000 trim10 +2.55%
+  1-before floor  ADV < $5m        n= 33 mean  +3.78% [-0.03, +7.17] med  +2.12% win  97% p=0.0487 rank-p=0.0000 trim10 +3.30%
+paired  ADV >= $5m                 n=105 mean  +0.41% [-0.81, +1.48] med  +0.97% win  61% p=0.4872 rank-p=0.0038 trim10 +1.10%
+drift   ADV >= $5m                 n=112 mean  +0.86% [-0.39, +2.07] med  +0.99% win  58% p=0.1750 rank-p=0.0525 trim10 +0.99%
+  1-before top  ADV >= $5m         n= 87 mean  +1.34% [+0.51, +2.20] med  +0.95% win  78% p=0.0025 rank-p=0.0000 trim10 +1.16%
+  1-before floor  ADV >= $5m       n= 18 mean  +3.67% [+0.03, +7.27] med  +1.20% win  94% p=0.0710 rank-p=0.0010 trim10 +3.60%
