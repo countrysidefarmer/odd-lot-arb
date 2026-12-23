@@ -4,3 +4,6 @@ __pycache__/
 scanner.log
 odd-lot-scan.sh
 .DS_Store
+
+*.json.lock
+private-inputs.json

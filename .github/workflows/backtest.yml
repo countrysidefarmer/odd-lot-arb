@@ -1,33 +1,17 @@
-name: Update Historical Results
-
-on:
-  schedule:
-    - cron: '0 6 2 * *'   # 06:00 UTC on the 2nd of each month
-  workflow_dispatch:      # or run manually from the GitHub UI
-
+name: Replay historical evidence
+on: [workflow_dispatch]
+permissions:
+  contents: read
 jobs:
-  backtest:
+  replay:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-
-      - name: Run incremental backtest
-        run: python backtest.py --incremental
-
-      - name: Commit updated historical data
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/historical.json
-          git diff --cached --quiet || git commit -m "chore: update historical results $(date -u +%Y-%m-%d)"
-          git push
+      - run: pip install -r requirements.txt && python backtest.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historical-replay
+          path: data/historical.json

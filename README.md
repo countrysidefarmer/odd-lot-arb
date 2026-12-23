@@ -1,89 +1,21 @@
-# Odd-Lot Tender Offer Scanner
+# Odd-lot tender engine
 
-Scans SEC EDGAR weekly for SC TO-I (issuer tender offer) filings that include odd-lot provisions, filters to exchange-listed opportunities with positive profit potential, and emails a ranked plain-text summary.
+This branch is a work in progress. The engine discovers issuer filings, stores offer records and calculates 99-share scenarios when reviewed terms and a current executable quote are available. Outputs are in `data/opportunities.json`. It does not execute orders or submit tenders.
 
-## How it works
+## Run
 
-1. Queries the EDGAR full-text search API for SC TO-I filings containing "odd lot" filed in the last 7 days
-2. Fetches each filing and extracts: company name, ticker, offer price (or Dutch auction range), and expiration date
-3. Fetches the current market price via yfinance
-4. Calculates max profit = 99 × (upper offer price − current price)
-5. Filters out tickers not listed on NYSE, NASDAQ, or AMEX (non-traded REITs, BDCs, OTC stocks)
-6. Sends a plain-text email table sorted by max profit descending — only if ≥1 opportunity exists
+Install `requirements.txt`, set `SEC_CONTACT` to a contact email for EDGAR's User-Agent, and run `python scanner.py --inputs private-inputs.json`. The output file is locked during each scan and replaced atomically. A complete scan requires access to EDGAR. The snapshot includes source URLs, evidence, quote history, lifecycle events and changed fields. Existing reviewed terms are invalidated when an amendment is found.
 
-## Local setup
+Inputs are keyed by the original accession under `terms`, `quotes`, `events`, and `amendments`. See `test_engine.py` for the terms and quote fields. Event records contain a state, timestamp and evidence. A settled event also contains realised_net_eur. Provide the broker deadline and investor eligibility from verified sources. The estimated payment date is an assumption used for annualisation.
 
-```bash
-pip install -r requirements.txt
+A quote must include a 99-share executable ask, a USD-per-EUR spot rate, timestamps and source URLs. Optional `commission_usd`, `entry_fx_cost_usd` and `exit_fx_cost_usd` override defaults. The default stock commission is IBKR Pro Fixed, subject to its 1% cap, with zero corporate-action fee and zero incremental FX cost. Confirm the account's actual fees. Optional Alpaca SIP credentials `APCA_API_KEY_ID` and `APCA_API_SECRET_KEY` refresh stock quotes. Provide `fx` with `usd_per_eur`, `fx_as_of` and `fx_source_url` in the inputs. The engine does not obtain FX automatically.
 
-export EMAIL_FROM=you@example.com
-export EMAIL_TO=fieldenthomas@gmail.com
-export EMAIL_PASSWORD=your-app-password
-export SMTP_HOST=smtp.gmail.com
-export SMTP_PORT=465
+The website suppresses quotes older than 60 seconds and FX older than five minutes. A scan failure leaves the prior snapshot in place, so consumers must check its timestamps and data-quality flags.
 
-python scanner.py
-```
+## Historical replay
 
-Progress and skip reasons are printed to stderr. The email is sent only when there are actionable opportunities.
+Run `python backtest.py` to replay `data/history_inputs.json`. The checked-in evidence is incomplete and annual estimates are unavailable. The two examples use archived closing prices, a one-cent spread, and SEC-confirmed clearing prices. They are illustrative pre-withholding results. The archived legacy sample is preserved for audit and is not a verified backtest.
 
-**Tip for testing:** temporarily change `timedelta(days=7)` to `timedelta(days=30)` in `get_date_range()` to increase the chance of finding real filings during testing.
+## Outstanding work
 
-## Deploy on Railway
-
-### 1. Create a Railway project
-
-1. Go to [railway.app](https://railway.app) and create a new project
-2. Choose **Deploy from GitHub repo** and select the repo containing this code
-3. Railway auto-detects Python via `requirements.txt` — no Dockerfile needed
-
-### 2. Configure environment variables
-
-In the Railway dashboard → your service → **Variables**, add:
-
-| Variable | Example value | Description |
-|---|---|---|
-| `EMAIL_FROM` | `scanner@gmail.com` | Sender email address |
-| `EMAIL_TO` | `fieldenthomas@gmail.com` | Recipient email address |
-| `EMAIL_PASSWORD` | `abcd efgh ijkl mnop` | App password (not your login password) |
-| `SMTP_HOST` | `smtp.gmail.com` | SMTP server hostname |
-| `SMTP_PORT` | `465` | 465 for SSL, 587 for STARTTLS |
-
-**Gmail users:** Generate an [App Password](https://myaccount.google.com/apppasswords) (requires 2FA enabled). Use that as `EMAIL_PASSWORD`, not your Google account password.
-
-### 3. Set the cron schedule
-
-In the Railway dashboard → your service → **Settings** → **Start Command**:
-
-```
-python scanner.py
-```
-
-Then under **Cron Schedule**, enter:
-
-```
-0 8 * * 1
-```
-
-This runs every Monday at 08:00 UTC. Adjust the hour to match your preferred timezone:
-- 08:00 UTC = 03:00 ET / 04:00 ET (depending on DST)
-- For 09:00 ET use `0 14 * * 1`
-
-### 4. Verify deployment
-
-After saving, trigger a manual run from the Railway dashboard (Deployments → **Trigger Deploy**). Check the deploy logs — you should see `[INFO]` lines for each filing processed and `[OK]` lines for any opportunities found. If zero opportunities exist that week, no email is sent (this is expected).
-
-## SMTP notes
-
-- Port **465**: uses `SMTP_SSL` (direct TLS connection) — recommended for Gmail
-- Port **587**: uses `SMTP` + `STARTTLS` — works with most providers
-- Port **25**: plain SMTP with STARTTLS — rarely needed
-
-## Files
-
-```
-scanner.py        # all logic, single entry point
-requirements.txt  # requests, yfinance
-nixpacks.toml     # pins Python 3.11 on Railway
-README.md         # this file
-```
+A live EDGAR scan and paid quote integration need end-to-end validation. Filing terms require human verification, including eligibility, amendments, conditions, increments, withholding, and the broker deadline. A representative historical universe, executable entry and failure exit data, and settlement costs are required for a meaningful backtest. Scan scheduling and durable deployment are not configured.

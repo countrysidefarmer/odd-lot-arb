@@ -1,53 +1,95 @@
 {
-  "last_updated": "2026-12-23T06:42:05Z",
-  "opportunities": [
-    {
-      "ticker": "SEER",
-      "company_name": "Seer, Inc.",
-      "exchange": "NASDAQ",
-      "price_lower": 2.05,
-      "price_upper": 2.35,
-      "current_price": 1.95,
-      "max_profit": 39.6,
-      "expiry": "2026-12-29",
-      "filed_date": "2026-11-30",
-      "filing_link": "https://www.sec.gov/Archives/edgar/data/1726445/000119312526480850/"
+  "amendment_links": {},
+  "changes": {},
+  "data_quality_flags": [
+    "seed_records_only_no_complete_scan"
+  ],
+  "filings": {
+    "0001193125-26-480850": {
+      "accession": "0001193125-26-480850",
+      "cik": "1726445",
+      "document_checked": false,
+      "filed": "2026-11-30",
+      "form": "SC TO-I",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1726445/000119312526480850/d76776dex99a1a.htm",
+      "ticker": "SEER"
     },
-    {
-      "ticker": "GTE",
-      "company_name": "GRAN TIERRA ENERGY INC.",
-      "exchange": "AMEX",
-      "price_lower": 9.95,
-      "price_upper": 10.95,
-      "current_price": 9.9,
-      "max_profit": 103.95,
-      "expiry": "2027-01-19",
-      "filed_date": "2026-12-18",
-      "filing_link": "https://www.sec.gov/Archives/edgar/data/1273441/000119312526503422/"
-    },
-    {
-      "ticker": "BARK",
-      "company_name": "Bark, Inc.",
-      "exchange": "NYSE",
-      "price_lower": 9.5,
-      "price_upper": 10.75,
-      "current_price": 9.61,
-      "max_profit": 112.86,
-      "expiry": "2027-02-18",
-      "filed_date": "2026-12-14",
-      "filing_link": "https://www.sec.gov/Archives/edgar/data/1819574/000114036126047914/"
-    },
-    {
-      "ticker": "BARK",
-      "company_name": "Bark, Inc.",
-      "exchange": "NYSE",
-      "price_lower": 9.5,
-      "price_upper": 10.5,
-      "current_price": 9.61,
-      "max_profit": 88.11,
-      "expiry": "2027-02-18",
-      "filed_date": "2026-12-16",
-      "filing_link": "https://www.sec.gov/Archives/edgar/data/1819574/000114036126048361/"
+    "0001193125-26-495976": {
+      "accession": "0001193125-26-495976",
+      "cik": "1726445",
+      "document_checked": false,
+      "filed": "2026-12-14",
+      "form": "SC TO-I/A",
+      "original_date": "2026-11-30",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1726445/000119312526495976/d168572dsctoia.htm",
+      "ticker": "SEER"
     }
-  ]
+  },
+  "offers": {
+    "0001193125-26-480850": {
+      "classification": null,
+      "data_quality_flags": [
+        "eligibility_unconfirmed",
+        "incomplete_or_invalid_inputs"
+      ],
+      "events": [],
+      "filings": [
+        "0001193125-26-480850",
+        "0001193125-26-495976"
+      ],
+      "lifecycle": "discovered",
+      "quotes": [],
+      "review": {
+        "accessions": [
+          "0001193125-26-480850",
+          "0001193125-26-495976"
+        ],
+        "aggregate_limit_exclusive": 100,
+        "broker_deadline": null,
+        "broker_deadline_source": null,
+        "ceiling": 2.35,
+        "conditions": "Section 7 as amended December 14 includes litigation, payment restrictions and adverse changes. Tender at or below the clearing price and elect odd lots.",
+        "conditions_source": "https://www.sec.gov/Archives/edgar/data/1726445/000119312526495976/d168572dsctoia.htm",
+        "eligible": null,
+        "estimated_payment_at": null,
+        "existing_shares": null,
+        "expiry": "2026-12-29T17:00:00-05:00",
+        "floor": 2.05,
+        "gross_withholding_rate": 0.3,
+        "increment": 0.05,
+        "priority": true,
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1726445/000119312526480850/d76776dex99a1a.htm",
+        "tender_all": true,
+        "withholding_source": "https://www.sec.gov/Archives/edgar/data/1726445/000119312526480850/d76776dex99a1a.htm"
+      },
+      "scenarios": null,
+      "terms": {
+        "accessions": [
+          "0001193125-26-480850",
+          "0001193125-26-495976"
+        ],
+        "aggregate_limit_exclusive": 100,
+        "broker_deadline": null,
+        "broker_deadline_source": null,
+        "ceiling": 2.35,
+        "conditions": "Section 7 as amended December 14 includes litigation, payment restrictions and adverse changes. Tender at or below the clearing price and elect odd lots.",
+        "conditions_source": "https://www.sec.gov/Archives/edgar/data/1726445/000119312526495976/d168572dsctoia.htm",
+        "eligible": null,
+        "estimated_payment_at": null,
+        "existing_shares": null,
+        "expiry": "2026-12-29T17:00:00-05:00",
+        "floor": 2.05,
+        "gross_withholding_rate": 0.3,
+        "increment": 0.05,
+        "priority": true,
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1726445/000119312526480850/d76776dex99a1a.htm",
+        "tender_all": true,
+        "withholding_source": "https://www.sec.gov/Archives/edgar/data/1726445/000119312526480850/d76776dex99a1a.htm"
+      },
+      "ticker": "SEER"
+    }
+  },
+  "scanned_at": null,
+  "schema_version": 2,
+  "unresolved_amendments": []
 }
