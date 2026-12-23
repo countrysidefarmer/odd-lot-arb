@@ -1,15 +1,25 @@
 {
   "opportunities": {
-    "0002077096-26-000313": {
-      "ticker": "MYPS",
-      "first_seen": "2026-11-13",
-      "threshold_alerted": false
-    },
     "0001193125-26-480850": {
       "ticker": "SEER",
       "first_seen": "2026-12-01",
       "threshold_alerted": false
+    },
+    "0001140361-26-047914": {
+      "ticker": "BARK",
+      "first_seen": "2026-12-14",
+      "threshold_alerted": true
+    },
+    "0001140361-26-048361": {
+      "ticker": "BARK",
+      "first_seen": "2026-12-17",
+      "threshold_alerted": false
+    },
+    "0001193125-26-503422": {
+      "ticker": "GTE",
+      "first_seen": "2026-12-19",
+      "threshold_alerted": true
     }
   },
-  "last_updated": "2026-12-09T03:03:17Z"
+  "last_updated": "2026-12-23T06:42:05Z"
 }
